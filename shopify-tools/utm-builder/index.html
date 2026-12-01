@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopify UTM Builder for Meta &amp; Google Ads — LeoWorks</title>
+<meta name="description" content="Copy the UTM line for Meta URL parameters and the Google Ads Final URL suffix, so each Shopify order records the campaign and the ad it came from. Free.">
+<link rel="canonical" href="https://leoworks.kr/shopify-tools/utm-builder/">
+<link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/brand/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LeoWorks">
+<meta property="og:url" content="https://leoworks.kr/shopify-tools/utm-builder/">
+<meta property="og:title" content="Shopify UTM Builder for Meta &amp; Google Ads">
+<meta property="og:description" content="Copy the UTM line for Meta URL parameters and the Google Ads Final URL suffix, so each Shopify order records the campaign and the ad it came from.">
+<meta property="og:image" content="https://leoworks.kr/assets/brand/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/pretendard-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/adtools/ad-tools.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="LeoWorks home"><img src="/assets/brand/lion-80.png" alt="" width="40" height="40">LeoWorks</a>
+    <a class="at-navlink" href="/shopify-tools/break-even-roas-calculator/">ROAS calculator</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero at-hero">
+    <div class="wrap">
+      <span class="eyebrow">Free tool</span>
+      <h1>UTM builder for Shopify ads</h1>
+      <p class="lead">Copy one line for Meta and one line for Google. Paste the Google line once for the account, and the Meta line in each ad. After that, each Shopify order records the campaign and the ad it came from.</p>
+      <p class="at-private">Runs in your browser. Nothing you type is sent anywhere.</p>
+    </div>
+  </section>
+
+  <section class="at-tool" aria-label="UTM lines">
+    <div class="wrap">
+      <div class="at-cards">
+
+        <article class="at-card" aria-labelledby="meta-h">
+          <h2 id="meta-h">Meta ads</h2>
+          <p class="at-where">Facebook and Instagram. The line goes in the URL parameters field of each ad.</p>
+
+          <fieldset class="at-seg">
+            <legend>Match ads by</legend>
+            <div class="at-seg-row">
+              <label><input type="radio" name="metaKey" value="id" checked aria-describedby="meta-key-hint">Ad ID</label>
+              <label><input type="radio" name="metaKey" value="name" aria-describedby="meta-key-hint">Ad name</label>
+            </div>
+            <p class="at-hint" id="meta-key-hint" style="margin-top:8px">An ID stays the same when you rename an ad. Add the ID columns when you export a report from Ads Manager.</p>
+          </fieldset>
+
+          <div class="at-linebox">
+            <label class="at-label" for="meta-line">Your Meta line</label>
+            <textarea class="at-line" id="meta-line" readonly rows="3" spellcheck="false">utm_source=facebook&amp;utm_medium=paid_social&amp;utm_campaign={{campaign.id}}&amp;utm_content={{ad.id}}&amp;utm_term={{adset.id}}</textarea>
+            <div class="at-copyrow">
+              <button type="button" class="btn btn-primary" data-copy="meta-line" data-msg="meta-msg">Copy Meta line</button>
+              <span class="at-copied" id="meta-msg" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <ol class="steps">
+            <li>In Meta Ads Manager, open the ad to edit it.</li>
+            <li>Go to the <strong>Tracking</strong> section and find <strong>URL parameters</strong>.</li>
+            <li>Paste the line. Do not put a question mark at the start.</li>
+            <li>Publish the ad. Do the same for your other ads.</li>
+          </ol>
+
+          <table class="at-map">
+            <caption>What Shopify records on the order</caption>
+            <tbody>
+              <tr><th scope="row">utm_source</th><td>facebook</td></tr>
+              <tr><th scope="row">utm_medium</th><td>paid_social</td></tr>
+              <tr><th scope="row">utm_campaign</th><td data-meta-part="campaign">The campaign ID</td></tr>
+              <tr><th scope="row">utm_term</th><td data-meta-part="ad set">The ad set ID</td></tr>
+              <tr><th scope="row">utm_content</th><td data-meta-part="ad">The ad ID</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="at-card" aria-labelledby="google-h">
+          <h2 id="google-h">Google Ads</h2>
+          <p class="at-where">The line goes in the Final URL suffix of the account. One paste covers all campaigns.</p>
+
+          <div class="at-linebox" style="margin-top:20px">
+            <label class="at-label" for="google-line">Your Google line</label>
+            <textarea class="at-line" id="google-line" readonly rows="2" spellcheck="false">utm_source=google&amp;utm_medium=cpc&amp;utm_campaign={campaignid}&amp;utm_content={adgroupid}</textarea>
+            <div class="at-copyrow">
+              <button type="button" class="btn btn-primary" data-copy="google-line" data-msg="google-msg">Copy Google line</button>
+              <span class="at-copied" id="google-msg" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <ol class="steps">
+            <li>In Google Ads, open <strong>Admin</strong>, then <strong>Account settings</strong>.</li>
+            <li>Open the tracking section and find <strong>Final URL suffix</strong>.</li>
+            <li>Paste the line and save.</li>
+            <li>Keep auto-tagging on. The suffix works together with it.</li>
+          </ol>
+
+          <table class="at-map">
+            <caption>What Shopify records on the order</caption>
+            <tbody>
+              <tr><th scope="row">utm_source</th><td>google</td></tr>
+              <tr><th scope="row">utm_medium</th><td>cpc</td></tr>
+              <tr><th scope="row">utm_campaign</th><td>The campaign ID</td></tr>
+              <tr><th scope="row">utm_content</th><td>The ad group ID</td></tr>
+            </tbody>
+          </table>
+          <p class="note">Performance Max uses asset groups, not ad groups. For those campaigns, match orders by the campaign ID. The ad group value can be empty.</p>
+        </article>
+
+      </div>
+
+      <div class="at-check">
+        <h2><label for="landing">See a full link (optional)</label></h2>
+        <p class="at-hint" id="landing-hint">Paste a landing page URL to see how each line attaches to it. The ad platform does this for you on each click, and it replaces the parts in braces.</p>
+        <div class="at-control" style="margin-top:12px"><input id="landing" type="url" inputmode="url" placeholder="https://example.com/products/your-product" aria-describedby="landing-hint landing-err" autocomplete="off" spellcheck="false"></div>
+        <p class="at-err" id="landing-err" hidden>Enter a full URL that starts with https://</p>
+        <p class="at-warn" id="landing-warn" hidden>This URL already has UTM tags. Remove them from the URL, so the tags are not sent two times.</p>
+        <div class="at-check-out" id="landing-out" hidden>
+          <div><p class="at-label">Meta</p><pre class="at-line" id="landing-meta" tabindex="0"></pre></div>
+          <div><p class="at-label">Google</p><pre class="at-line" id="landing-google" tabindex="0"></pre></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="wrap at-two">
+      <div class="at-ink">
+        <p class="at-kicker">Why Google needs this</p>
+        <h2>Auto-tagging does not add UTM tags</h2>
+        <p class="at-body">Google auto-tagging adds a click ID, <code>gclid</code>, to your links. It does not add UTM tags. We tested what Shopify keeps on a development store in November 2026, with 7 test orders.</p>
+        <ul class="at-tally">
+          <li><b>6 of 6</b><span>orders from links with the lines on this page kept each tag value on the order.</span></li>
+          <li><b>1 of 1</b><span>order from a link with only <code>gclid</code> had no UTM values. Shopify recorded its source as direct.</span></li>
+        </ul>
+        <p class="at-body">The test links were opened directly, not from a live ad click. It is one store and one test.</p>
+      </div>
+      <div class="at-prose">
+        <span class="eyebrow">Check that it works</span>
+        <h2 style="margin-top:10px">Look at the next ad order</h2>
+        <ol class="steps">
+          <li>Wait for an order that comes from an ad.</li>
+          <li>Open the order in your Shopify admin.</li>
+          <li>Find <strong>Conversion summary</strong> and select <strong>View conversion details</strong>.</li>
+          <li>Open the full sessions. Check that the UTM campaign and the UTM content show the IDs or the names from your ad account.</li>
+        </ol>
+        <p class="note">In our test, the visit details were ready about 15 minutes after the order.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="at-prose">
+        <span class="eyebrow">Questions</span>
+        <h2 style="margin-top:10px">Before you paste</h2>
+      </div>
+      <div class="at-faq at-prose">
+        <details>
+          <summary>Should I match by ID or by name?</summary>
+          <p>Use the ID if you compare orders with an ad report in a spreadsheet or an app. An ID does not change. Use the name if you only read the tags by eye in Shopify. If you rename an ad, the name on old orders and the name in the report can differ.</p>
+        </details>
+        <details>
+          <summary>I already use UTM tags. Do I change them?</summary>
+          <p>No. If your orders already show a campaign and an ad, keep your tags. Do not send two sets of tags on one link. The same tag two times makes the value hard to read.</p>
+        </details>
+        <details>
+          <summary>What happens to spaces and symbols in ad names?</summary>
+          <p>In our test, Shopify stored the tag values as typed: spaces, accents and symbols were kept, not the encoded form.</p>
+        </details>
+        <details>
+          <summary>Does this work for other ad channels?</summary>
+          <p>This page has lines only for Meta and Google, the two channels we tested. Other channels have their own placeholders.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="wrap at-next">
+      <div>
+        <h2>Next: know your break-even ROAS</h2>
+        <p>When orders show which ad sold them, you can judge each ad. The calculator gives you the ROAS at which an ad order makes no profit and no loss.</p>
+      </div>
+      <a class="btn btn-primary" href="/shopify-tools/break-even-roas-calculator/">Open the calculator</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <a class="brand" href="/" aria-label="LeoWorks home"><img src="/assets/brand/lion-64.png" alt="" width="32" height="32">LeoWorks</a>
+    <div class="at-made">Made by LeoWorks, makers of Gratis and LimitKit on the Shopify App Store.</div>
+    <div class="biz">LeoWorks · Business Reg. No. 640-53-01064 · Contact: <a href="mailto:support@leoworks.kr">support@leoworks.kr</a></div>
+    <div class="copy">© 2026 LeoWorks. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="/assets/adtools/ad-tools.js"></script>
+<script>
+(function () {
+  var T = window.LeoAdTools;
+  var $ = function (id) { return document.getElementById(id); };
+  var metaLine = $("meta-line"), googleLine = $("google-line");
+  var HINT = {
+    id: "An ID stays the same when you rename an ad. Add the ID columns when you export a report from Ads Manager.",
+    name: "A name is easy to read. If you rename an ad, the name on old orders and the name in the report can differ."
+  };
+
+  function metaKey() {
+    var el = document.querySelector('input[name="metaKey"]:checked');
+    return el ? el.value : "id";
+  }
+  function fit(el) { el.style.height = "auto"; el.style.height = (el.scrollHeight + 2) + "px"; }
+
+  function renderLines() {
+    var key = metaKey();
+    metaLine.value = T.utmLine("meta", key);
+    googleLine.value = T.utmLine("google", "id");
+    $("meta-key-hint").textContent = HINT[key];
+    Array.prototype.forEach.call(document.querySelectorAll("[data-meta-part]"), function (td) {
+      td.textContent = "The " + td.getAttribute("data-meta-part") + (key === "id" ? " ID" : " name");
+    });
+    fit(metaLine); fit(googleLine);
+    renderLanding();
+  }
+
+  function renderLanding() {
+    var v = $("landing").value.trim();
+    var out = $("landing-out"), err = $("landing-err"), warn = $("landing-warn"), box = $("landing").parentNode;
+    if (!v) { out.hidden = true; err.hidden = true; warn.hidden = true; box.classList.remove("at-bad"); $("landing").removeAttribute("aria-invalid"); return; }
+    var m = T.appendLine(v, T.utmLine("meta", metaKey()));
+    var g = T.appendLine(v, T.utmLine("google", "id"));
+    if (!m.ok) {
+      out.hidden = true; warn.hidden = true; err.hidden = false; box.classList.add("at-bad"); $("landing").setAttribute("aria-invalid", "true"); return;
+    }
+    err.hidden = true; box.classList.remove("at-bad"); $("landing").removeAttribute("aria-invalid");
+    warn.hidden = !m.hasUtm;
+    $("landing-meta").textContent = m.url;
+    $("landing-google").textContent = g.url;
+    out.hidden = false;
+  }
+
+  function copied(msgEl, text) {
+    msgEl.textContent = text;
+    clearTimeout(msgEl._t);
+    msgEl._t = setTimeout(function () { msgEl.textContent = ""; }, 2500);
+  }
+  function fallback(field, msgEl) {
+    field.focus(); field.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    copied(msgEl, ok ? "Copied" : "Press Ctrl+C or Cmd+C to copy.");
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var field = $(btn.getAttribute("data-copy")), msgEl = $(btn.getAttribute("data-msg"));
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(field.value).then(function () { copied(msgEl, "Copied"); }, function () { fallback(field, msgEl); });
+      } else { fallback(field, msgEl); }
+    });
+  });
+  [metaLine, googleLine].forEach(function (el) { el.addEventListener("focus", function () { el.select(); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('input[name="metaKey"]'), function (el) { el.addEventListener("change", renderLines); });
+  $("landing").addEventListener("input", renderLanding);
+  window.addEventListener("resize", function () { fit(metaLine); fit(googleLine); });
+  renderLines();
+})();
+</script>
+</body>
+</html>

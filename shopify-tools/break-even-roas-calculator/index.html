@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Break-Even ROAS Calculator for Shopify Stores — LeoWorks</title>
+<meta name="description" content="Enter your selling price, product cost, shipping and payment fees. Get your break-even ROAS and the highest ad cost per order. Free, runs in your browser.">
+<link rel="canonical" href="https://leoworks.kr/shopify-tools/break-even-roas-calculator/">
+<link rel="icon" href="/assets/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/brand/favicon-16.png" type="image/png" sizes="16x16">
+<link rel="icon" href="/assets/brand/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LeoWorks">
+<meta property="og:url" content="https://leoworks.kr/shopify-tools/break-even-roas-calculator/">
+<meta property="og:title" content="Break-Even ROAS Calculator for Shopify Stores">
+<meta property="og:description" content="Enter your selling price, product cost, shipping and payment fees. Get your break-even ROAS and the highest ad cost per order.">
+<meta property="og:image" content="https://leoworks.kr/assets/brand/og-home.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/assets/fonts/pretendard-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/adtools/ad-tools.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/" aria-label="LeoWorks home"><img src="/assets/brand/lion-80.png" alt="" width="40" height="40">LeoWorks</a>
+    <a class="at-navlink" href="/shopify-tools/utm-builder/">UTM builder</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero at-hero">
+    <div class="wrap">
+      <span class="eyebrow">Free tool</span>
+      <h1>Break-even ROAS calculator</h1>
+      <p class="lead">Enter what one order earns and what it costs you. You get the ROAS at which an ad order makes no profit and no loss.</p>
+      <p class="at-private">Runs in your browser. Nothing you type is sent anywhere.</p>
+    </div>
+  </section>
+
+  <section class="at-tool" aria-label="Calculator">
+    <div class="wrap at-cols">
+
+      <form class="at-form" id="calc" novalidate autocomplete="off">
+        <fieldset>
+          <legend>Your order</legend>
+          <div class="at-fields">
+            <div class="at-field">
+              <label for="currency">Currency</label>
+              <div class="at-control">
+                <select id="currency">
+                  <option value="USD" selected>USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="CAD">CAD ($)</option>
+                  <option value="AUD">AUD ($)</option>
+                  <option value="TRY">TRY (₺)</option>
+                  <option value="JPY">JPY (¥)</option>
+                  <option value="">Other (no symbol)</option>
+                </select>
+              </div>
+            </div>
+            <div class="at-field">
+              <label for="price">Selling price</label>
+              <p class="at-hint" id="price-hint">The price of the products in one order, before discounts. Leave out tax and the shipping you charge.</p>
+              <div class="at-control"><span class="at-affix" data-cur aria-hidden="true">$</span><input id="price" type="text" inputmode="decimal" placeholder="0.00" aria-describedby="price-hint price-err"></div>
+              <p class="at-err" id="price-err" hidden></p>
+            </div>
+            <div class="at-field">
+              <label for="discount">Discount per order</label>
+              <p class="at-hint" id="discount-hint">Optional. The average amount a discount code takes off.</p>
+              <div class="at-control"><span class="at-affix" data-cur aria-hidden="true">$</span><input id="discount" type="text" inputmode="decimal" placeholder="0.00" aria-describedby="discount-hint discount-err"></div>
+              <p class="at-err" id="discount-err" hidden></p>
+            </div>
+            <div class="at-field">
+              <label for="cost">Product cost</label>
+              <p class="at-hint" id="cost-hint">What you pay for the products in that order.</p>
+              <div class="at-control"><span class="at-affix" data-cur aria-hidden="true">$</span><input id="cost" type="text" inputmode="decimal" placeholder="0.00" aria-describedby="cost-hint cost-err"></div>
+              <p class="at-err" id="cost-err" hidden></p>
+            </div>
+          </div>
+        </fieldset>
+
+        <details class="at-more" id="more">
+          <summary><span>More costs and a profit goal<small>Optional. Shipping, payment fees, the profit you want to keep.</small></span></summary>
+          <fieldset>
+            <legend class="at-sr">More costs and a profit goal</legend>
+            <div class="at-fields">
+              <div class="at-field">
+                <label for="shipping">Shipping you pay</label>
+                <p class="at-hint" id="shipping-hint">Your cost to send the order, minus the shipping the customer pays.</p>
+                <div class="at-control"><span class="at-affix" data-cur aria-hidden="true">$</span><input id="shipping" type="text" inputmode="decimal" placeholder="0.00" aria-describedby="shipping-hint shipping-err"></div>
+                <p class="at-err" id="shipping-err" hidden></p>
+              </div>
+              <div class="at-field">
+                <label for="feePct">Payment fee rate</label>
+                <p class="at-hint" id="feePct-hint">The percent your payment provider takes.</p>
+                <div class="at-control"><input id="feePct" type="text" inputmode="decimal" placeholder="0" aria-describedby="feePct-hint feePct-err"><span class="at-affix at-after" aria-hidden="true">%</span></div>
+                <p class="at-err" id="feePct-err" hidden></p>
+              </div>
+              <div class="at-field">
+                <label for="feeFixed">Fixed fee per order</label>
+                <p class="at-hint" id="feeFixed-hint">The flat amount your payment provider adds to each order.</p>
+                <div class="at-control"><span class="at-affix" data-cur aria-hidden="true">$</span><input id="feeFixed" type="text" inputmode="decimal" placeholder="0.00" aria-describedby="feeFixed-hint feeFixed-err"></div>
+                <p class="at-err" id="feeFixed-err" hidden></p>
+              </div>
+              <div class="at-field">
+                <label for="goalPct">Profit to keep</label>
+                <p class="at-hint" id="goalPct-hint">The share of sales (price minus discount) you want left after ad spend.</p>
+                <div class="at-control"><input id="goalPct" type="text" inputmode="decimal" placeholder="0" aria-describedby="goalPct-hint goalPct-err"><span class="at-affix at-after" aria-hidden="true">%</span></div>
+                <p class="at-err" id="goalPct-err" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+        </details>
+
+        <div class="at-actions">
+          <button type="button" class="at-btn-quiet" id="clear">Clear all fields</button>
+        </div>
+      </form>
+
+      <div class="at-result at-ink" id="result" role="status" aria-live="polite">
+        <p class="at-kicker">Break-even ROAS</p>
+        <p class="at-big" aria-hidden="true">—</p>
+        <p class="at-sub">Enter a selling price and a product cost.</p>
+        <noscript><p class="at-sub">This calculator needs JavaScript. The formula is below.</p></noscript>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="wrap at-two">
+      <div class="at-prose">
+        <span class="eyebrow">How the number is made</span>
+        <h2 style="margin-top:10px">Sales divided by what is left</h2>
+        <p>First the calculator takes your costs from the sale. What is left is your <strong>margin before ads</strong>. That amount is the most you can pay in ads for one order without a loss.</p>
+        <div class="at-formula">
+          sales = selling price − discount<br>
+          margin before ads = sales − product cost − shipping − payment fees<br>
+          break-even ROAS = sales ÷ margin before ads<br>
+          break-even cost per order = margin before ads
+        </div>
+        <p id="worked" hidden></p>
+        <p>The payment fee rate is counted on the selling price after the discount. Your provider also charges it on tax and shipping, so your true fee is a little higher.</p>
+      </div>
+      <div class="at-prose">
+        <h3 style="margin-top:0">Break-even is a floor</h3>
+        <p>At the break-even ROAS, the order pays for its product and its ad. It does not pay for your time, your apps or your rent. Add a profit goal in the optional fields to see the ROAS you need to keep a share of each sale.</p>
+        <h3>Compare like with like</h3>
+        <p>Ad platforms can count tax and shipping in the purchase value they report. Then the ROAS they show is higher than the one on this page. This page counts product sales after discounts, without tax and shipping.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="at-prose">
+        <span class="eyebrow">Questions</span>
+        <h2 style="margin-top:10px">Before you use the number</h2>
+      </div>
+      <div class="at-faq at-prose">
+        <details>
+          <summary>What is the difference between ROAS and cost per order?</summary>
+          <p>ROAS is sales divided by ad spend. Cost per order is ad spend divided by orders. They say the same thing in two ways. If your ROAS is above the break-even ROAS, your cost per order is below the break-even cost per order.</p>
+        </details>
+        <details>
+          <summary>Why is tax left out?</summary>
+          <p>Sales tax and VAT are not your money. You collect them and pass them on. If you count them as sales, the ROAS looks better than the business is.</p>
+        </details>
+        <details>
+          <summary>What about refunds?</summary>
+          <p>This calculator does not count refunds. If you refund a share of your orders, lower the selling price by that share before you read the result.</p>
+        </details>
+        <details>
+          <summary>My products have different margins. Which one do I enter?</summary>
+          <p>Enter the numbers for the product an ad sells. For a campaign that sells many products, use the average order: average selling price and average product cost. A product with a lower margin needs a higher ROAS than the average.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="wrap at-next">
+      <div>
+        <h2>Next: tell Shopify which ad sold it</h2>
+        <p>A break-even number helps only if you know which ad brought the order. The UTM builder gives you the line to paste in Meta and Google.</p>
+      </div>
+      <a class="btn btn-primary" href="/shopify-tools/utm-builder/">Open the UTM builder</a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <a class="brand" href="/" aria-label="LeoWorks home"><img src="/assets/brand/lion-64.png" alt="" width="32" height="32">LeoWorks</a>
+    <div class="at-made">Made by LeoWorks, makers of Gratis and LimitKit on the Shopify App Store.</div>
+    <div class="biz">LeoWorks · Business Reg. No. 640-53-01064 · Contact: <a href="mailto:support@leoworks.kr">support@leoworks.kr</a></div>
+    <div class="copy">© 2026 LeoWorks. All rights reserved.</div>
+  </div>
+</footer>
+
+<script src="/assets/adtools/ad-tools.js"></script>
+<script>
+(function () {
+  var T = window.LeoAdTools;
+  var FIELDS = ["price", "discount", "cost", "shipping", "feePct", "feeFixed", "goalPct"];
+  var SYMBOL = { USD: "$", EUR: "€", GBP: "£", CAD: "$", AUD: "$", TRY: "₺", JPY: "¥", "": "" };
+  var $ = function (id) { return document.getElementById(id); };
+  var result = $("result"), worked = $("worked"), currency = $("currency");
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function money(n) {
+    var cur = currency.value;
+    try {
+      if (cur) { return new Intl.NumberFormat("en", { style: "currency", currency: cur }).format(n); }
+      return new Intl.NumberFormat("en", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(n);
+    } catch (e) { return (SYMBOL[cur] || "") + n.toFixed(2); }
+  }
+  function ratio(n) { return n > 99.99 ? "100+" : n.toFixed(2); }
+  function pct(n) { return n.toFixed(1) + "%"; }
+
+  function read() {
+    var input = {};
+    FIELDS.forEach(function (f) { input[f] = T.parseAmount($(f).value); });
+    return input;
+  }
+
+  function showErrors(errors) {
+    FIELDS.forEach(function (f) {
+      var el = $(f), err = $(f + "-err"), msg = errors[f];
+      el.parentNode.classList.toggle("at-bad", !!msg);
+      if (msg) { el.setAttribute("aria-invalid", "true"); err.textContent = msg; err.hidden = false; }
+      else { el.removeAttribute("aria-invalid"); err.textContent = ""; err.hidden = true; }
+    });
+  }
+
+  function splitBar(r) {
+    var p = r.parts, s = r.sales;
+    var segs = [["cost", "Product cost", p.cost], ["ship", "Shipping", p.shipping], ["fees", "Payment fees", p.fees], ["left", "Left for ads and profit", p.left]];
+    var bar = "", legend = "", label = [];
+    segs.forEach(function (g) {
+      if (g[2] <= 0 && g[0] !== "left") { return; }
+      bar += '<span class="at-seg-' + g[0] + '" style="width:' + (g[2] / s * 100).toFixed(2) + '%"></span>';
+      legend += '<li><span><i class="at-seg-' + g[0] + '"></i>' + g[1] + "</span><b>" + esc(money(g[2])) + "</b></li>";
+      label.push(g[1] + " " + money(g[2]));
+    });
+    return '<div class="at-split"><p class="at-split-title">Where ' + esc(money(s)) + " of sales goes</p>" +
+      '<div class="at-bar" role="img" aria-label="' + esc(label.join(", ")) + '">' + bar + "</div>" +
+      '<ul class="at-legend">' + legend + "</ul></div>";
+  }
+
+  function render() {
+    var input = read();
+    var r = T.breakEven(input);
+    showErrors(r.errors);
+    var html = "";
+    worked.hidden = true;
+    if (r.status === "incomplete" || r.status === "invalid") {
+      html = '<p class="at-kicker">Break-even ROAS</p><p class="at-big" aria-hidden="true">—</p>' +
+        '<p class="at-sub">' + (r.status === "invalid" ? "Fix the marked field to see the result." : "Enter a selling price and a product cost.") + "</p>";
+    } else if (r.status === "loss") {
+      html = '<p class="at-kicker">Break-even ROAS</p><p class="at-big at-words">No break-even point</p>' +
+        '<p class="at-sub">' + (r.margin < 0
+          ? "This order loses <b>" + esc(money(-r.margin)) + "</b> before any ad spend."
+          : "This order leaves nothing before any ad spend.") +
+        " Ads cannot make it profitable at this price and these costs.</p>";
+    } else {
+      html = '<p class="at-kicker">Break-even ROAS</p><p class="at-big">' + ratio(r.roas) + "</p>" +
+        '<p class="at-sub">That is ' + Math.round(r.roas * 100).toLocaleString("en") + "%. To break even, ads must bring <b>" + ratio(r.roas) +
+        " times</b> their cost in product sales.</p>" +
+        '<dl class="at-facts"><div><dt>Break-even cost per order</dt><dd>' + esc(money(r.cpa)) + "</dd></div>" +
+        "<div><dt>Margin before ads</dt><dd>" + pct(r.marginPct) + "</dd></div></dl>" + splitBar(r);
+      if (r.goal && r.goal.status === "ok") {
+        html += '<p class="at-goal">To keep ' + pct(r.goal.pct) + " of each sale: target ROAS <b>" + ratio(r.goal.roas) +
+          "</b>, highest ad cost per order <b>" + esc(money(r.goal.cpa)) + "</b>.</p>";
+      } else if (r.goal) {
+        html += '<p class="at-goal">A ' + pct(r.goal.pct) + " profit goal is not possible. The margin before ads is " + pct(r.marginPct) + ".</p>";
+      }
+      worked.textContent = "With your numbers: " + money(r.sales) + " ÷ " + money(r.margin) + " = " + ratio(r.roas) + ".";
+      worked.hidden = false;
+    }
+    result.innerHTML = html;
+  }
+
+  function setSymbols() {
+    var sym = SYMBOL[currency.value] || "";
+    Array.prototype.forEach.call(document.querySelectorAll("[data-cur]"), function (el) { el.textContent = sym; el.hidden = !sym; });
+  }
+
+  FIELDS.forEach(function (f) { $(f).addEventListener("input", render); });
+  currency.addEventListener("change", function () { setSymbols(); render(); });
+  $("calc").addEventListener("submit", function (e) { e.preventDefault(); });
+  $("clear").addEventListener("click", function () {
+    FIELDS.forEach(function (f) { $(f).value = ""; });
+    render(); $("price").focus();
+  });
+  setSymbols(); render();
+})();
+</script>
+</body>
+</html>
