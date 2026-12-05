@@ -12,7 +12,7 @@
 - Not touched: home, `/tools/` hub, `sitemap.xml`, `site.css`, `tokens.css`, `app-ads.txt`, `.well-known`.
   Home link line and sitemap lines = bizmkt branch `site-free-tools-links-2612`.
 - No file has YAML front matter. Jekyll then copies the file as it is and does not run Liquid on `{{campaign.name}}`.
-- Footer line on both pages: "Made by LeoWorks, makers of Gratis and LimitKit on the Shopify App Store." No link.
+- Footer line on both pages: "Made by LeoWorks, makers of Gratis on the Shopify App Store." No link.
   No mention of an unpublished app.
 
 ## 1. Users and job
