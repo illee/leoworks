@@ -21,7 +21,8 @@
 ## 사이트 규칙
 
 - **기본 언어 = 영문**(2026-10-15 사용자 결정). 홈은 `data-en`/`data-ko` 문안 + KO 토글(`?lang=ko`·localStorage). 정적 HTML의 텍스트는 영문으로 두어 색인되게 한다. hreflang·언어별 URL은 쓰지 않는다.
-- **홈 순서 고정(2026-12-13 사용자 지시로 개편)**: Hero → Mobile apps(Play + App Store 3종, Play만 2종) → E-commerce apps(Shopify Gratis · Cafe24 TimeKit, 카트킷은 요금 확정 뒤 추가) → Data tools(7종) → About → Contact·푸터. 디자인 = B안 "Studio Catalogue" 색 B1 황동(Codex 시안, 사용자 선택).
+- **홈 순서 고정(2026-12-13 사용자 지시로 개편)**: Hero → Mobile apps(Play + App Store 3종, Play만 2종) → E-commerce apps(위 = Shopify 묶음: Gratis + 무료 도구 2개 / 아래 = 카페24 묶음: TimeKit. **카트킷 카드는 카페24 심사 승인 뒤에 올린다** — 사용자 12-13, 초안 = 로컬 브랜치 `home-cartkit-2612`) → Data tools(7종) → About → Contact·푸터. 디자인 = B안 "Studio Catalogue" 색 B1 황동(Codex 시안, 사용자 선택).
+- **홈에 "1인 스튜디오"(one-person) 표현을 쓰지 않는다**(2026-12-13 사용자). 대신 "한국의 앱 개발 스튜디오 / An app studio in Korea".
 - **푸터 사업자 정보(2026-12-13 사용자 결정 — 카트킷 PG 사이트 URL로 쓰기 위함)**: 상호·대표자·사업자등록번호·통신판매업신고번호·사업장 주소(정본 = 사업자등록증 303동 S2호)·전화·이메일·호스팅. 값은 lessi.co.kr 푸터와 같다(이메일만 support@leoworks.kr).
 - **외부 링크**: 홈은 공개 7종 모두 Apify 직접 링크(`utm_content=home`), 상세는 `/tools/`로. 허브 링크는 `utm_content=tools-hub`. (이전 "집중 3종" 규칙은 2026-12-13 Apify 정리로 폐기)
 - 액터 번호·상태 SSOT = `~/apps/apify-actors-2610/docs/actor-numbering.md`. 가격·문구는 각 액터 README/actor.json과 대조한 실값만 쓴다.
