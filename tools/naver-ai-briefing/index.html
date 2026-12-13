@@ -121,7 +121,6 @@ Use <strong>brand names</strong> (<code>삼성</code>, <code>LG</code>) rather t
 <li><strong>Read the results</strong> as a table in Apify, download them, or pull them by API.</li>
 </ol>
 <p>For scale: 20 queries checked daily for 30 days, with about 40% of them showing a briefing, is $4.68. Queries that fail to load are reported with an <code>error</code> field and not charged.</p>
-<p>If the briefing cites Naver Blog posts — as in the vacuum example — <a target="_blank" rel="noopener" href="https://apify.com/leoworks/naver-blog-brand-monitor?utm_source=leoworks&amp;utm_medium=owned&amp;utm_campaign=apify-v1&amp;utm_content=g3-naver-ai-briefing">Naver Blog Brand Monitor</a> can tell you which of those posts are sponsored.</p>
 <p>You can also call the tool from Claude, Cursor or Claude Code through the Apify MCP server — ask <em>&quot;Check whether 다이슨 is mentioned in Naver's AI answer for 무선청소기 추천 2026 and list the cited sources&quot;</em> and the agent runs it. Setup is on the <a target="_blank" rel="noopener" href="https://apify.com/leoworks/naver-ai-briefing-monitor?utm_source=leoworks&amp;utm_medium=owned&amp;utm_campaign=apify-v1&amp;utm_content=g3-naver-ai-briefing">tool page</a>.</p>
 <h2>How accurate is it?</h2>
 <p>Briefing presence, answer and cited sources matched what a browser showed for 20 test queries. The mention / recommendation judgments agreed with hand labels on <strong>97%</strong> of 38 judgments. That is a small test, and answers can differ between sessions — read the trend over days, not one check.</p>
