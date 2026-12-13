@@ -21,8 +21,9 @@
 ## 사이트 규칙
 
 - **기본 언어 = 영문**(2026-10-15 사용자 결정). 홈은 `data-en`/`data-ko` 문안 + KO 토글(`?lang=ko`·localStorage). 정적 HTML의 텍스트는 영문으로 두어 색인되게 한다. hreflang·언어별 URL은 쓰지 않는다.
-- **홈 순서 고정**: Hero → Data tools(집중 3종) → Shopify apps → Mobile apps → About → Contact·푸터.
-- **외부 링크 집중**: 홈은 집중 3종(#1 Google Maps Review Classifier · #11 Korean Review Classifier · #21 AliExpress Reviews Scraper)만 Apify 직접 링크(`utm_content=home`), 나머지는 `/tools/`로. 허브 링크는 `utm_content=tools-hub`.
+- **홈 순서 고정(2026-12-13 사용자 지시로 개편)**: Hero → Mobile apps(Play + App Store 3종, Play만 2종) → E-commerce apps(Shopify Gratis · Cafe24 TimeKit, 카트킷은 요금 확정 뒤 추가) → Data tools(7종) → About → Contact·푸터. 디자인 = B안 "Studio Catalogue" 색 B1 황동(Codex 시안, 사용자 선택).
+- **푸터 사업자 정보(2026-12-13 사용자 결정 — 카트킷 PG 사이트 URL로 쓰기 위함)**: 상호·대표자·사업자등록번호·통신판매업신고번호·사업장 주소(정본 = 사업자등록증 303동 S2호)·전화·이메일·호스팅. 값은 lessi.co.kr 푸터와 같다(이메일만 support@leoworks.kr).
+- **외부 링크**: 홈은 공개 7종 모두 Apify 직접 링크(`utm_content=home`), 상세는 `/tools/`로. 허브 링크는 `utm_content=tools-hub`. (이전 "집중 3종" 규칙은 2026-12-13 Apify 정리로 폐기)
 - 액터 번호·상태 SSOT = `~/apps/apify-actors-2610/docs/actor-numbering.md`. 가격·문구는 각 액터 README/actor.json과 대조한 실값만 쓴다.
 - **쓰지 않는 것**: Etsy 언급, 가격 변경 예고, 지어낸 수치, 업체명(가이드 사례는 익명).
 - 스타일: 공통 = `assets/site.css`(+ `assets/tokens.css` = bizdsg 생성물 사본, 손대지 않음). 사자 로고·favicon·OG = `assets/brand/`.
